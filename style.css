@@ -26,6 +26,8 @@ header p{font-size:12px;color:var(--mut)}
 .pname{font-size:18px;font-weight:800;outline:none;border-bottom:1px dashed transparent}
 .pname:focus{border-bottom-color:var(--mut)}
 .psub{font-size:12px;color:var(--mut);margin-top:2px}
+.profile>div:nth-child(2){flex:1;min-width:0}
+.gear{width:40px;height:40px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:18px;color:var(--mut);flex:none}
 /* timer */
 .timer{text-align:center}
 .status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mut);font-weight:600}
@@ -48,6 +50,17 @@ header p{font-size:12px;color:var(--mut)}
 .running .main{background:var(--r);color:#fff}
 .cancel{margin-top:10px;font-size:12px;color:var(--mut);text-decoration:underline;display:none}
 .running .cancel{display:inline-block}
+.saldo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;text-align:left}
+.saldo>div{background:var(--card2);border-radius:12px;padding:10px 12px}
+.saldo span{display:block;font-size:11px;color:var(--mut)}
+.saldo span::first-letter{text-transform:uppercase}
+.saldo b{display:block;font-size:17px;font-weight:800;color:var(--g);font-variant-numeric:tabular-nums;margin-top:2px}
+.saldo p{grid-column:1/-1;font-size:11px;color:var(--mut);text-align:center}
+.saldo.flash>div{animation:flash 1.2s}
+@keyframes flash{0%{box-shadow:0 0 0 2px var(--g)}100%{box-shadow:0 0 0 2px transparent}}
+.calc{font-size:13px;color:var(--mut);background:var(--card2);border-radius:10px;padding:10px;margin-bottom:12px;text-align:left;line-height:1.6}
+.calc:empty{display:none}
+.calc b{color:var(--g)}
 /* resumo */
 .month{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .month h2{font-size:16px;font-weight:800}
@@ -63,11 +76,10 @@ header p{font-size:12px;color:var(--mut)}
 /* tabela */
 .thead,.row{display:grid;grid-template-columns:76px 1fr 58px 84px 14px;gap:8px;align-items:center}
 .row .v{text-align:right;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums;font-size:13px}
-.row .v.no{color:var(--mut);font-weight:500}
+.pct{font-size:10px;font-weight:700;color:var(--mut);background:var(--line);padding:1px 6px;border-radius:6px;margin-left:4px}
+.day.fds .row .w{color:#a77bff}
 .ws{display:none}
 @media(max-width:480px){.wl{display:none}.ws{display:inline}.thead,.row{grid-template-columns:66px 1fr 52px 78px 12px;gap:6px}.row{font-size:13px}}
-.val{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--mut)}
-.val input{flex:1;max-width:160px;padding:9px 10px;border-radius:10px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font:inherit;font-size:15px;font-weight:700}
 .thead{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;padding:0 4px 8px;border-bottom:1px solid var(--line)}
 .day{border-bottom:1px solid var(--line)}
 .row{padding:13px 4px;width:100%;text-align:left;font-size:14px}
@@ -85,7 +97,8 @@ header p{font-size:12px;color:var(--mut)}
 .s .info{flex:1;min-width:0}
 .s .hr{font-weight:700;font-variant-numeric:tabular-nums}
 .s .lb{color:var(--mut);font-size:12px}
-.s .du{font-weight:700;font-variant-numeric:tabular-nums}
+.s .du{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.s .du small{display:block;font-size:11px;color:var(--g);font-weight:700}
 .del{font-size:12px;color:var(--mut);padding:6px 8px;border-radius:8px}
 .del.arm{background:var(--r);color:#fff}
 .empty{text-align:center;color:var(--mut);font-size:14px;padding:30px 10px}
@@ -111,3 +124,5 @@ input[type=range]{width:100%;accent-color:var(--b);margin-bottom:16px}
 .mrow button{flex:1;padding:12px;border-radius:12px;font-weight:700;font-size:14px}
 .ok{background:var(--txt);color:#0b0b0c}
 .ghost{background:var(--card2);border:1px solid var(--line)!important}
+.s .act{display:flex;gap:4px;align-items:center}
+@media(max-width:480px){.s{flex-wrap:wrap}.s .act{width:100%;justify-content:flex-end;padding-left:13px}}
