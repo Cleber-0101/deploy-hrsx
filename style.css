@@ -126,3 +126,4 @@ input[type=range]{width:100%;accent-color:var(--b);margin-bottom:16px}
 .ghost{background:var(--card2);border:1px solid var(--line)!important}
 .s .act{display:flex;gap:4px;align-items:center}
 @media(max-width:480px){.s{flex-wrap:wrap}.s .act{width:100%;justify-content:flex-end;padding-left:13px}}
+.badge100{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 9px;border-radius:999px;background:var(--g);color:#0b0b0c;font-size:12px;font-weight:800;letter-spacing:0}
