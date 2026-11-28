@@ -6,15 +6,17 @@ const TAGS = [
   {id:"blackfriday",  label:"Black Friday",              c:"#a77bff"},
   {id:"plantao",      label:"Plantão",                   c:"#2bb497"}
 ];
-const $ = id => document.getElementById(id);
+/* busca segura: se faltar algum elemento no HTML, o resto do sistema continua funcionando */
+const _miss = {};
+const $ = id => document.getElementById(id) || (_miss[id] ||= (console.warn("Elemento não encontrado no HTML:", id), document.createElement("div")));
 
 /* ---------- storage seguro ---------- */
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ toast("Não foi possível salvar no navegador"); return false; } }
 };
-const DEFAULT_CFG = {salario:5500, divisor:220, pctUtil:50, pctFds:100};
-let cfg      = {...DEFAULT_CFG, ...store.get("he_cfg", {})};
+const DEFAULT_CFG = {salario:5500, divisor:220, pctUtil:100, pctFds:100}; // hora extra paga a 100% em qualquer dia
+let cfg      = {...DEFAULT_CFG, ...store.get("he_cfg2", {})};
 let sessions = store.get("he_sessions", []);   // {id,start,end,tag,note,pct}
 let running  = store.get("he_running", null);  // {start,tag,note}
 let photo    = store.get("he_photo", {src:DEFAULT_PHOTO, x:0, y:0, z:1});
@@ -107,7 +109,7 @@ $("cfCancel").onclick = () => closeM("cfgModal");
 $("cfOk").onclick = () => {
   const c={salario:num($("cfSal").value), divisor:num($("cfDiv").value), pctUtil:num($("cfUtil").value), pctFds:num($("cfFds").value)};
   if(Object.values(c).some(isNaN) || c.divisor<=0){ toast("Valores inválidos"); return; }
-  cfg=c; store.set("he_cfg", cfg); closeM("cfgModal"); renderAll(); toast("Configurações salvas");
+  cfg=c; store.set("he_cfg2", cfg); closeM("cfgModal"); renderAll(); toast("Configurações salvas");
 };
 
 /* ---------- etiquetas ---------- */
@@ -147,7 +149,7 @@ function renderTimer(){
   } else {
     card.classList.remove("running"); $("statusTxt").textContent="Parado"; $("mainBtn").textContent="Iniciar";
     $("clock").textContent="00:00:00"; document.title="Horas Extras · Aramis";
-    $("since").textContent = `Hoje é ${wday(Date.now()).toLowerCase()} · adicional de ${pctDia(Date.now())}%`;
+    $("since").textContent = `Hora extra: ${brl(valorHora()*(1+pctDia(Date.now())/100))}/h · adicional de ${pctDia(Date.now())}%`;
   }
 }
 $("mainBtn").onclick = () => {
@@ -387,3 +389,4 @@ async function buildXlsx(R){
 
 renderAll();
 setInterval(renderSaldo, 60000);
+if(Object.keys(_miss).length){ toast("index.html desatualizado — substitua pelo novo", 6000); console.warn("Faltando no HTML:", Object.keys(_miss).join(", ")); }

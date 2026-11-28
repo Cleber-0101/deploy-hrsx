@@ -7,7 +7,7 @@
 <title>Horas Extras · Aramis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="wrap">
@@ -28,12 +28,18 @@
           <div class="pname" id="pname" contenteditable="true" spellcheck="false">Cleber</div>
           <div class="psub">Aramis Inc.</div>
         </div>
+        <button class="gear" id="cfgBtn" aria-label="Configurações de salário">⚙</button>
       </div>
 
       <div class="card timer" id="timerCard">
         <div class="status"><span class="dot"></span><span id="statusTxt">Parado</span></div>
         <div class="clock" id="clock">00:00:00</div>
         <div class="since" id="since"></div>
+        <div class="saldo" id="saldo">
+          <div><span>Valor de hoje</span><b id="svHoje">R$ 0,00</b></div>
+          <div><span id="svMesLb">Saldo do mês</span><b id="svMes">R$ 0,00</b></div>
+          <p id="svDias"></p>
+        </div>
         <div class="tags" id="tags"></div>
         <textarea class="note" id="note" placeholder="O que aconteceu? (opcional, vai pro relatório)"></textarea>
         <div class="warn" id="warn"></div>
@@ -57,7 +63,7 @@
       <div id="list"></div>
       <div class="tools">
         <button class="btn2" id="addBtn">+ Lançar manual</button>
-        <button class="btn2" id="copyCsv">Copiar mês (CSV)</button>
+        <button class="btn2" id="xlsBtn">Exportar Excel</button>
         <button class="btn2" id="pdfBtn" style="background:var(--txt);color:#0b0b0c;border-color:var(--txt)">Exportar PDF</button>
       </div>
     </div>
@@ -85,6 +91,8 @@
     <label class="fld">Data<input type="date" id="edDate"></label>
     <div class="two"><label class="fld">Início<input type="time" id="edStart"></label><label class="fld">Fim<input type="time" id="edEnd"></label></div>
     <label class="fld">Etiqueta<select id="edTag"></select></label>
+    <label class="fld">Adicional<select id="edPct"><option value="">Automático (100%)</option><option value="100">100%</option><option value="50">50%</option></select></label>
+    <div class="calc" id="edCalc"></div>
     <label class="fld">O que aconteceu<textarea id="edNote" placeholder="Resumo (opcional)"></textarea></label>
     <div class="warn" id="edWarn"></div>
     <div class="mrow"><button class="ghost" id="edCancel">Cancelar</button><button class="ok" id="edOk">Salvar</button></div>
@@ -93,17 +101,28 @@
 
 <div class="modal" id="pdfModal">
   <div class="mbox">
-    <h3>Relatório em PDF</h3>
+    <h3 id="pdTitle">Relatório em PDF</h3>
     <p>Escolha o período do relatório</p>
     <div class="two"><label class="fld">De<input type="date" id="pdFrom"></label><label class="fld">Até<input type="date" id="pdTo"></label></div>
-    <label class="fld">Resumo geral do relatório (opcional)<textarea id="pdSum" placeholder="Ex.: Mês com muitas demandas de integração..."></textarea></label>
+    <label class="fld" id="pdSumWrap">Resumo geral do relatório (opcional)<textarea id="pdSum" placeholder="Ex.: Mês com muitas demandas de integração..."></textarea></label>
     <div class="warn" id="pdWarn"></div>
     <div class="mrow"><button class="ghost" id="pdCancel">Cancelar</button><button class="ok" id="pdOk">Gerar PDF</button></div>
   </div>
 </div>
 
+<div class="modal" id="cfgModal">
+  <div class="mbox">
+    <h3>Cálculo da hora extra</h3>
+    <p>Valor da hora = salário ÷ horas no mês</p>
+    <div class="two"><label class="fld">Salário base (R$)<input type="text" inputmode="decimal" id="cfSal"></label><label class="fld">Horas no mês<input type="number" id="cfDiv"></label></div>
+    <div class="two"><label class="fld">Seg a sex (+%)<input type="number" id="cfUtil"></label><label class="fld">Sáb e dom (+%)<input type="number" id="cfFds"></label></div>
+    <div class="calc" id="cfInfo"></div>
+    <div class="mrow"><button class="ghost" id="cfCancel">Cancelar</button><button class="ok" id="cfOk">Salvar</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
-<script src="script.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
